@@ -87,12 +87,40 @@ const AdminDashboard: React.FC = () => {
     }
   };
 
-  const exportToJSON = (data: any[], filename: string) => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const exportToShopifyCSV = (data: Product[]) => {
+    const headers = [
+      'Handle', 'Title', 'Body (HTML)', 'Vendor', 'Type', 'Tags', 'Published', 
+      'Option1 Name', 'Option1 Value', 'Variant Price', 'Variant Requires Shipping', 
+      'Variant Taxable', 'Image Src', 'Status'
+    ];
+
+    const rows = data.map(p => [
+      p.id,
+      p.name,
+      p.longDescription || p.description,
+      'LUMELIA',
+      p.category,
+      p.features.join(','),
+      'TRUE',
+      'Title',
+      'Default Title',
+      p.price,
+      'TRUE',
+      'FALSE',
+      p.imageUrl,
+      'active'
+    ]);
+
+    const csvContent = [
+      headers.join(','),
+      ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${filename}.json`;
+    a.download = `shopify-import-lumelia.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -105,18 +133,24 @@ const AdminDashboard: React.FC = () => {
             <h1 className="text-4xl font-serif text-[#2C2A26] mb-2">Tableau de Bord Admin</h1>
             <p className="text-[#8C7E6A] text-sm uppercase tracking-widest">Gestion de la base de données Lumelia</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <button 
               onClick={() => exportToJSON(products, 'lumelia-products')}
-              className="px-6 py-3 border border-[#2C2A26] text-[#2C2A26] text-xs font-bold uppercase tracking-widest hover:bg-[#2C2A26] hover:text-[#F5F2EB] transition-all rounded-full"
+              className="px-6 py-3 border border-[#2C2A26] text-[#2C2A26] text-[10px] font-bold uppercase tracking-widest hover:bg-[#2C2A26] hover:text-[#F5F2EB] transition-all rounded-full"
             >
-              Exporter Produits
+              JSON
+            </button>
+            <button 
+              onClick={() => exportToShopifyCSV(products)}
+              className="px-6 py-3 bg-[#95BF47] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#7A9D3A] transition-all rounded-full shadow-md"
+            >
+              Export Shopify (CSV)
             </button>
             <button 
               onClick={() => exportToJSON(orders, 'lumelia-orders')}
-              className="px-6 py-3 border border-[#2C2A26] text-[#2C2A26] text-xs font-bold uppercase tracking-widest hover:bg-[#2C2A26] hover:text-[#F5F2EB] transition-all rounded-full"
+              className="px-6 py-3 border border-[#2C2A26] text-[#2C2A26] text-[10px] font-bold uppercase tracking-widest hover:bg-[#2C2A26] hover:text-[#F5F2EB] transition-all rounded-full"
             >
-              Exporter Commandes
+              Commandes
             </button>
           </div>
         </div>
