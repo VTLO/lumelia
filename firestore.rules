@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: products
+    // Document ID: productId
+    // Fields:
+    //   - id: string (required)
+    //   - name: string (required)
+    //   - tagline: string
+    //   - description: string
+    //   - longDescription: string
+    //   - price: number (required)
+    //   - category: string (required)
+    //   - imageUrl: string (required)
+    //   - gallery: list (strings)
+    //   - features: list (strings)
+    //
+    // Collection: orders
+    // Document ID: orderId
+    // Fields:
+    //   - createdAt: timestamp (required)
+    //   - customer: map (required)
+    //     - email: string (required)
+    //     - firstName: string (required)
+    //     - lastName: string (required)
+    //     - address: string (required)
+    //     - city: string (required)
+    //     - zipCode: string (required)
+    //   - items: list (strings) (required)
+    //   - total: number (required)
+    //   - status: string (required, enum)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         (request.auth.token.email == "guillaume.rochas@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'price', 'category', 'imageUrl']) &&
+             data.id is string &&
+             data.name is string && data.name.size() < 200 &&
+             data.price is number && data.price >= 0 &&
+             data.category is string &&
+             data.imageUrl is string;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['createdAt', 'customer', 'items', 'total', 'status']) &&
+             data.createdAt is timestamp &&
+             data.customer is map &&
+             data.customer.email is string &&
+             data.items is list &&
+             data.total is number && data.total >= 0 &&
+             data.status in ['Pending', 'Processing', 'Shipped', 'Delivered'];
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /products/{productId} {
+      allow read: if true; // Public catalog
+      allow write: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if isValidOrder(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId || isAdmin();
+    }
+  }
+}
