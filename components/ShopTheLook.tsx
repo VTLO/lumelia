@@ -19,7 +19,7 @@ const ShopTheLook: React.FC = () => {
             className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl"
           >
             <img 
-              src="https://images.unsplash.com/photo-1535633302704-10339147213c?auto=format&fit=crop&q=80&w=1000" 
+              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1000" 
               alt="Shop the Look - Accumulation Lumelia" 
               className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
             />

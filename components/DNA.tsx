@@ -33,11 +33,11 @@ const DNA: React.FC = () => {
                 Contrairement au laiton ou à l'argent qui s'oxydent au contact de l'eau ou de l'acidité de la peau, l'acier 316L conserve son éclat année après année.
               </p>
             </div>
-            <div className="aspect-square rounded-2xl overflow-hidden shadow-xl">
+            <div className="aspect-square rounded-2xl overflow-hidden shadow-xl bg-black">
               <img 
-                src="https://images.unsplash.com/photo-1611085583191-a3b13b844297?auto=format&fit=crop&q=80&w=800" 
-                alt="Acier 316L" 
-                className="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800" 
+                alt="Acier 316L Qualité Chirurgicale" 
+                className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-700"
               />
             </div>
           </div>
@@ -53,11 +53,11 @@ const DNA: React.FC = () => {
                 L'or est pulvérisé sur l'acier à un niveau moléculaire, créant une fusion indestructible. C'est ce qui nous permet de vous garantir des bijoux <strong>100% Waterproof</strong>.
               </p>
             </div>
-            <div className="md:order-1 aspect-square rounded-2xl overflow-hidden shadow-xl">
+            <div className="md:order-1 aspect-square rounded-2xl overflow-hidden shadow-xl bg-black">
               <img 
-                src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80&w=800" 
-                alt="Placage PVD" 
-                className="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=800" 
+                alt="Placage PVD Indestructible" 
+                className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-700"
               />
             </div>
           </div>

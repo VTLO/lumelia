@@ -5,7 +5,7 @@
 
 
 import React, { useState, useEffect } from 'react';
-import { BRAND_NAME } from '../constants';
+import { BRAND_NAME, LOGO_URL } from '../constants';
 import { ViewType } from '../types';
 
 interface NavbarProps {
@@ -65,10 +65,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavClick, cartCount, onOpenCart }) =>
             }}
             className="z-50 relative flex items-center"
           >
-            <div className="flex items-center gap-3">
-              <span className={`text-3xl font-serif font-medium tracking-tight transition-colors duration-500 ${textColorClass}`}>
-                {BRAND_NAME}
-              </span>
+            <div className="flex items-center">
+              <img 
+                src={LOGO_URL} 
+                alt="LUMELIA Logo" 
+                className={`h-12 md:h-16 w-auto transition-all duration-500 ${scrolled || mobileMenuOpen ? 'invert brightness-0' : ''}`}
+              />
             </div>
           </a>
           

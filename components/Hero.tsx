@@ -5,6 +5,7 @@
 
 
 import React from 'react';
+import { LOGO_URL } from '../constants';
 
 const Hero: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
@@ -33,29 +34,33 @@ const Hero: React.FC = () => {
   return (
     <section className="relative w-full h-screen min-h-[800px] overflow-hidden bg-[#D6D1C7] group">
       
-      {/* Background Image - Serene Nature */}
+      {/* Background Image - Dark Luxury */}
       <div className="absolute inset-0 w-full h-full">
         <img 
-            src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=2000" 
-            alt="Haute joaillerie" 
-            className="w-full h-full object-cover grayscale contrast-[0.7] brightness-[0.95] animate-[pulse_15s_ease-in-out_infinite_alternate] transition-all duration-1000 ease-out group-hover:scale-105 group-hover:brightness-110"
+            src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=2000" 
+            alt="LUMELIA Luxury Background" 
+            className="w-full h-full object-cover grayscale contrast-[1.2] brightness-[0.4] animate-[pulse_15s_ease-in-out_infinite_alternate] transition-all duration-1000 ease-out group-hover:scale-105 group-hover:brightness-50"
         />
-        {/* Warmer Brown Overlay for Richness */}
-        <div className="absolute inset-0 bg-[#433E38]/40 mix-blend-multiply"></div>
-        {/* Deep Sepia Tone for Shadow Depth */}
-        <div className="absolute inset-0 bg-[#313030]/20"></div>
+        {/* Dark Overlay for Depth */}
+        <div className="absolute inset-0 bg-black/60 mix-blend-multiply"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex flex-col justify-center items-start text-left md:items-center md:text-center px-6">
-        <div className="animate-fade-in-up w-full md:w-auto">
-          <span className="block text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-white/90 mb-6 backdrop-blur-sm bg-white/10 px-4 py-2 rounded-full mx-0 md:mx-auto w-fit">
-            Haute Joaillerie
-          </span>
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif font-normal text-white tracking-tight mb-8 drop-shadow-sm">
-            L'Élégance à <span className="italic text-[#F5F2EB]">Toute Épreuve.</span>
-          </h1>
-          <p className="max-w-lg mx-0 md:mx-auto text-lg md:text-xl text-white/90 font-light leading-relaxed mb-12 text-shadow-sm">
+      <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-6">
+        <div className="animate-fade-in-up w-full max-w-4xl">
+          <div className="mb-12 flex justify-center">
+            <img 
+              src={LOGO_URL} 
+              alt="LUMELIA Logo" 
+              className="h-32 md:h-48 lg:h-64 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+            />
+          </div>
+          
+          <h2 className="text-3xl md:text-5xl font-serif font-light text-[#F5F2EB] tracking-widest mb-8 drop-shadow-sm uppercase">
+            L'Élégance à <span className="italic">Toute Épreuve.</span>
+          </h2>
+          
+          <p className="max-w-lg mx-auto text-lg md:text-xl text-white/80 font-light leading-relaxed mb-12 text-shadow-sm">
             Votre Armure du Quotidien. <br/>
             Bijoux en Acier 316L Waterproof & Hypoallergéniques.
           </p>

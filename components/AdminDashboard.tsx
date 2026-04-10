@@ -11,6 +11,17 @@ const AdminDashboard: React.FC = () => {
   const [orders, setOrders] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [isAddingProduct, setIsAddingProduct] = useState(false);
+  const [newProduct, setNewProduct] = useState<Partial<Product>>({
+    name: '',
+    tagline: '',
+    description: '',
+    longDescription: '',
+    price: 0,
+    category: 'Colliers',
+    imageUrl: '',
+    features: []
+  });
   const [isAuthLoading, setIsAuthLoading] = useState(true);
 
   useEffect(() => {
@@ -87,6 +98,55 @@ const AdminDashboard: React.FC = () => {
     }
   };
 
+  const handleDeleteAllProducts = async () => {
+    if (!window.confirm('ATTENTION : Êtes-vous sûr de vouloir supprimer TOUS les produits ? Cette action est irréversible.')) return;
+    try {
+      const querySnapshot = await getDocs(collection(db, 'products'));
+      const deletePromises = querySnapshot.docs.map(d => deleteDoc(doc(db, 'products', d.id)));
+      await Promise.all(deletePromises);
+      alert('Tous les produits ont été supprimés.');
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, 'products/all');
+    }
+  };
+
+  const handleAddProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const productData = {
+        ...newProduct,
+        id: newProduct.name?.toLowerCase().replace(/\s+/g, '-') || Date.now().toString(),
+        features: typeof newProduct.features === 'string' 
+          ? (newProduct.features as string).split(',').map(f => f.trim()) 
+          : newProduct.features
+      };
+      await addDoc(collection(db, 'products'), productData);
+      setIsAddingProduct(false);
+      setNewProduct({
+        name: '',
+        tagline: '',
+        description: '',
+        longDescription: '',
+        price: 0,
+        category: 'Colliers',
+        imageUrl: '',
+        features: []
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, 'products');
+    }
+  };
+
+  const exportToJSON = (data: any[], filename: string) => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${filename}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const exportToShopifyCSV = (data: Product[]) => {
     const headers = [
       'Handle', 'Title', 'Body (HTML)', 'Vendor', 'Type', 'Tags', 'Published', 
@@ -134,6 +194,18 @@ const AdminDashboard: React.FC = () => {
             <p className="text-[#8C7E6A] text-sm uppercase tracking-widest">Gestion de la base de données Lumelia</p>
           </div>
           <div className="flex flex-wrap gap-4">
+            <button 
+              onClick={() => setIsAddingProduct(true)}
+              className="px-6 py-3 bg-[#2C2A26] text-[#F5F2EB] text-[10px] font-bold uppercase tracking-widest hover:bg-[#433E38] transition-all rounded-full shadow-lg"
+            >
+              + Ajouter un Produit
+            </button>
+            <button 
+              onClick={handleDeleteAllProducts}
+              className="px-6 py-3 border border-red-400 text-red-500 text-[10px] font-bold uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all rounded-full"
+            >
+              Supprimer Tout
+            </button>
             <button 
               onClick={() => exportToJSON(products, 'lumelia-products')}
               className="px-6 py-3 border border-[#2C2A26] text-[#2C2A26] text-[10px] font-bold uppercase tracking-widest hover:bg-[#2C2A26] hover:text-[#F5F2EB] transition-all rounded-full"
@@ -320,6 +392,129 @@ const AdminDashboard: React.FC = () => {
                     className="w-full py-4 bg-[#2C2A26] text-[#F5F2EB] text-xs font-bold uppercase tracking-widest rounded-full hover:bg-[#433E38] transition-all"
                   >
                     Enregistrer les modifications
+                  </button>
+                </form>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Add Product Modal */}
+        <AnimatePresence>
+          {isAddingProduct && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center px-6">
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsAddingProduct(false)}
+                className="absolute inset-0 bg-[#2C2A26]/40 backdrop-blur-sm"
+              />
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="relative bg-[#F5F2EB] w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden"
+              >
+                <div className="p-8 border-b border-[#D6D1C7] flex justify-between items-center">
+                  <h2 className="text-2xl font-serif text-[#2C2A26]">Ajouter un Produit</h2>
+                  <button onClick={() => setIsAddingProduct(false)} className="text-[#2C2A26]">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+                <form onSubmit={handleAddProduct} className="p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Nom</label>
+                      <input 
+                        type="text" 
+                        required
+                        value={newProduct.name}
+                        onChange={(e) => setNewProduct({...newProduct, name: e.target.value})}
+                        className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Prix (€)</label>
+                      <input 
+                        type="number" 
+                        required
+                        value={newProduct.price}
+                        onChange={(e) => setNewProduct({...newProduct, price: Number(e.target.value)})}
+                        className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Slogan (Tagline)</label>
+                      <input 
+                        type="text" 
+                        required
+                        value={newProduct.tagline}
+                        onChange={(e) => setNewProduct({...newProduct, tagline: e.target.value})}
+                        className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Catégorie</label>
+                      <select 
+                        value={newProduct.category}
+                        onChange={(e) => setNewProduct({...newProduct, category: e.target.value as any})}
+                        className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                      >
+                        <option value="Colliers">Colliers</option>
+                        <option value="Bagues">Bagues</option>
+                        <option value="Bracelets">Bracelets</option>
+                        <option value="Boucles d'oreilles">Boucles d'oreilles</option>
+                        <option value="Accessoires">Accessoires</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Description Courte</label>
+                    <textarea 
+                      required
+                      value={newProduct.description}
+                      onChange={(e) => setNewProduct({...newProduct, description: e.target.value})}
+                      className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26] h-20"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Description Longue</label>
+                    <textarea 
+                      value={newProduct.longDescription}
+                      onChange={(e) => setNewProduct({...newProduct, longDescription: e.target.value})}
+                      className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26] h-32"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Image URL</label>
+                    <input 
+                      type="text" 
+                      required
+                      value={newProduct.imageUrl}
+                      onChange={(e) => setNewProduct({...newProduct, imageUrl: e.target.value})}
+                      className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-[#8C7E6A]">Caractéristiques (séparées par des virgules)</label>
+                    <input 
+                      type="text" 
+                      placeholder="Acier 316L, Waterproof, Hypoallergénique"
+                      value={Array.isArray(newProduct.features) ? newProduct.features.join(', ') : newProduct.features}
+                      onChange={(e) => setNewProduct({...newProduct, features: e.target.value as any})}
+                      className="w-full bg-white border border-[#D6D1C7] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#2C2A26]"
+                    />
+                  </div>
+                  <button 
+                    type="submit"
+                    className="w-full py-4 bg-[#2C2A26] text-[#F5F2EB] text-xs font-bold uppercase tracking-widest rounded-full hover:bg-[#433E38] transition-all"
+                  >
+                    Créer le produit
                   </button>
                 </form>
               </motion.div>

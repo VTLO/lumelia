@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-const SHOPIFY_DOMAIN = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
-const STOREFRONT_ACCESS_TOKEN = import.meta.env.VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
+const SHOPIFY_DOMAIN = (import.meta as any).env.VITE_SHOPIFY_STORE_DOMAIN;
+const STOREFRONT_ACCESS_TOKEN = (import.meta as any).env.VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
 
 export const shopifyFetch = async (query: string, variables = {}) => {
   if (!SHOPIFY_DOMAIN || !STOREFRONT_ACCESS_TOKEN) {

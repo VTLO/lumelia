@@ -23,10 +23,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onClick }) => {
         />
         
         {/* Hover overlay with "Quick View" - minimalistic */}
-        <div className="absolute inset-0 bg-[#2C2A26]/0 group-hover:bg-[#2C2A26]/5 transition-colors duration-500 flex items-center justify-center">
-            <div className="opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
-                <span className="bg-white/90 backdrop-blur text-[#2C2A26] px-6 py-3 rounded-full text-xs uppercase tracking-widest font-medium">
-                    Voir les détails
+        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-700 flex items-center justify-center">
+            <div className="opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-4 group-hover:translate-y-0">
+                <span className="bg-[#F5F2EB] text-[#2C2A26] px-8 py-4 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold shadow-2xl">
+                    Découvrir
                 </span>
             </div>
         </div>

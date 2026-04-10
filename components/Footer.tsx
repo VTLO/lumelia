@@ -5,6 +5,7 @@
 
 
 import React, { useState } from 'react';
+import { LOGO_URL } from '../constants';
 
 interface FooterProps {
   onLinkClick: (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => void;
@@ -30,19 +31,14 @@ const Footer: React.FC<FooterProps> = ({ onLinkClick }) => {
         <div className="md:col-span-4">
           <div className="mb-6">
             <img 
-              src="/logo.png" 
-              alt="Lumelia Logo" 
-              className="h-12 w-auto object-contain" 
-              onError={(e) => { 
-                e.currentTarget.style.display = 'none'; 
-                e.currentTarget.nextElementSibling?.classList.remove('hidden'); 
-              }} 
+              src={LOGO_URL} 
+              alt="LUMELIA Logo" 
+              className="h-16 w-auto object-contain invert brightness-0" 
             />
-            <h4 className="hidden text-2xl font-serif text-[#2C2A26]">Lumelia</h4>
           </div>
           <p className="max-w-xs font-light leading-relaxed">
-            L'excellence de la haute joaillerie.
-            Des créations uniques pour sublimer chaque instant.
+            L'Élégance à Toute Épreuve. <br/>
+            Votre Armure du Quotidien en Acier 316L.
           </p>
         </div>
 

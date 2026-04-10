@@ -36,21 +36,6 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, onProduc
     <section id="products" className="py-32 px-6 md:px-12 bg-[#F5F2EB]">
       <div className="max-w-[1800px] mx-auto">
         
-        {/* Best Sellers Section (Only on "Tout") */}
-        {activeCategory === 'Tout' && !isLoading && bestSellers.length > 0 && (
-          <div className="mb-32">
-            <div className="flex flex-col items-center text-center mb-16 space-y-4">
-              <span className="text-[10px] tracking-[0.3em] uppercase text-[#8C7E6A] font-bold">Incontournables</span>
-              <h2 className="text-4xl md:text-5xl font-serif text-[#2C2A26]">Nos Best-Sellers</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {bestSellers.map(product => (
-                <ProductCard key={`best-${product.id}`} product={product} onClick={onProductClick} />
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Header Area */}
         <div className="flex flex-col items-center text-center mb-24 space-y-8">
           <h2 className="text-4xl md:text-6xl font-serif text-[#2C2A26]">La Boutique</h2>
