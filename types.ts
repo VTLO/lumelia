@@ -40,11 +40,12 @@ export enum LoadingState {
   SUCCESS = 'SUCCESS'
 }
 
-export type ViewType = 'home' | 'product' | 'checkout' | 'dna' | 'service-client';
+export type ViewType = 'home' | 'product' | 'checkout' | 'dna' | 'service-client' | 'admin';
 
 export type ViewState = 
   | { type: 'home' }
   | { type: 'product', product: Product }
   | { type: 'checkout' }
   | { type: 'dna' }
-  | { type: 'service-client' };
+  | { type: 'service-client' }
+  | { type: 'admin' };

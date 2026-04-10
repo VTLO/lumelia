@@ -20,6 +20,7 @@ import DNA from './components/DNA';
 import ServiceClient from './components/ServiceClient';
 import ShopTheLook from './components/ShopTheLook';
 import Reassurance from './components/Reassurance';
+import AdminDashboard from './components/AdminDashboard';
 import { Product, ViewState, ViewType } from './types';
 import { db, handleFirestoreError, OperationType } from './src/firebase';
 import { collection, onSnapshot, query } from 'firebase/firestore';
@@ -65,6 +66,9 @@ function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (target === 'service-client') {
       setView({ type: 'service-client' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (target === 'admin') {
+      setView({ type: 'admin' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       // Handle anchor links on home page
@@ -158,6 +162,8 @@ function App() {
           {view.type === 'dna' && <DNA />}
           
           {view.type === 'service-client' && <ServiceClient />}
+
+          {view.type === 'admin' && <AdminDashboard />}
 
           {view.type === 'checkout' && (
               <Checkout 

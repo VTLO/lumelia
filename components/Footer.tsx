@@ -63,6 +63,7 @@ const Footer: React.FC<FooterProps> = ({ onLinkClick }) => {
             <li><a href="#" className="hover:text-[#2C2A26] transition-colors">Mentions Légales</a></li>
             <li><a href="#" className="hover:text-[#2C2A26] transition-colors">Confidentialité</a></li>
             <li><a href="#" className="hover:text-[#2C2A26] transition-colors">Retours</a></li>
+            <li><a href="#admin" onClick={(e) => onLinkClick(e, 'admin')} className="hover:text-[#2C2A26] transition-colors opacity-40 hover:opacity-100">Admin</a></li>
           </ul>
         </div>
 
