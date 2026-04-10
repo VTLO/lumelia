@@ -25,11 +25,6 @@ const ProductGrid: React.FC<ProductGridProps> = ({ products, isLoading, onProduc
     return products.filter(p => p.category === activeCategory);
   }, [activeCategory, products]);
 
-  const bestSellers = useMemo(() => {
-    if (!Array.isArray(products)) return [];
-    return products.slice(0, 4); // Take first 4 as best sellers for now
-  }, [products]);
-
   const safeFilteredProducts = Array.isArray(filteredProducts) ? filteredProducts : [];
 
   return (

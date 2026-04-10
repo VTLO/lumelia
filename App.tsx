@@ -143,7 +143,6 @@ function App() {
               <ShopTheLook />
               <Reassurance />
               <About />
-              <Studio />
               <Certifications />
             </>
           )}

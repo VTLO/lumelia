@@ -79,7 +79,6 @@ const Studio: React.FC = () => {
     <section id="studio" className="py-24 bg-[#EBE7DE] min-h-screen">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8A29E] mb-4 block">Atelier Créatif</span>
           <h2 className="text-4xl md:text-5xl font-serif text-[#2C2A26] mb-6">Générez votre inspiration</h2>
           <p className="text-lg text-[#5D5A53] font-light max-w-2xl mx-auto">
             Utilisez l'intelligence artificielle pour visualiser des concepts, des textures et des ambiances qui correspondent à l'esthétique Lumelia.

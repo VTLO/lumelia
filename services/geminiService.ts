@@ -18,7 +18,7 @@ const getSystemInstruction = (products: Product[]) => {
   Voici notre catalogue de produits actuel :
   ${productContext || "Le catalogue est actuellement en cours de mise à jour avec notre nouvelle collection."}
   
-  Répondez aux questions des clients sur les matériaux (or, argent, diamants), l'entretien des bijoux, et la philosophie de la marque.
+  Répondez aux questions des clients sur les matériaux (Acier 316L, placage PVD), l'entretien des bijoux waterproof, et la philosophie de la marque.
   Gardez des réponses concises (généralement moins de 3 phrases) pour s'adapter à l'interface de chat. 
   Si on vous interroge sur des produits ne figurant pas dans la liste, orientez-les doucement vers les créations Lumelia.
   Répondez toujours en français.`;
